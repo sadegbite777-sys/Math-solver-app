@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Maths Made Easy | JSS Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Maths Made Easy home">
+        <span class="brand-mark"><span>∑</span></span>+
+        <span class="brand-copy"><strong>Maths Made Easy</strong><small>JUNIOR SECONDARY</small></span>
+      </a>
+      <div class="side-label">YOUR CLASS</div>
+      <div class="class-switch" role="group" aria-label="Choose your class">
+        <button class="class-option active" data-grade="JSS1">JSS 1 <span>Year 1</span></button>
+        <button class="class-option" data-grade="JSS2">JSS 2 <span>Year 2</span></button>
+      </div>
+      <div class="side-label syllabus-label">SYLLABUS <span id="topic-count">0 topics</span></div>
+      <nav class="topic-nav" id="topic-nav" aria-label="Topics"></nav>
+      <div class="sidebar-bottom">
+        <div class="progress-label"><span>Your progress</span><strong id="sidebar-progress">0%</strong></div>
+        <div class="progress-track"><span id="sidebar-progress-bar"></span></div>
+        <p>Every problem is a step forward.</p>
+        <span class="sidebar-doodle">✳</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Open syllabus menu">☰</button>
+        <div class="breadcrumb"><span>Learning space</span><span class="crumb-slash">/</span><strong id="crumb-grade">JSS 1</strong></div>
+        <div class="topbar-right">
+          <div class="streak-pill"><span>✦</span> <b id="completed-count">0</b> topics completed</div>
+          <button class="avatar" aria-label="Student profile">S</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MATHEMATICS CLASSROOM</div>
+            <h1>Small steps.<br><span>Big discoveries.</span></h1>
+            <p class="welcome-copy">A friendly place to learn maths, practise at your pace, and see just how much you can do.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-grid"></div>
+            <div class="art-card art-card-one"><span>½</span></div>
+            <div class="art-card art-card-two"><span>π</span></div>
+            <div class="art-card art-card-three"><span>+</span></div>
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+            <span class="art-note">Curiosity<br>looks good<br>on you.</span>
+          </div>
+        </section>
+
+        <section class="continue-card" aria-label="Continue learning">
+          <div class="continue-icon">↗</div>
+          <div class="continue-text"><span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2 id="continue-title">Ready when you are</h2><p id="continue-copy">Choose a topic below and start exploring.</p></div>
+          <button class="button button-dark" id="continue-button">Explore topics <span>→</span></button>
+          <div class="continue-decoration">✳</div>
+        </section>
+
+        <section class="syllabus-section" id="syllabus">
+          <div class="section-heading">
+            <div><span class="section-kicker">THE LEARNING PATH</span><h2>Your syllabus, made simple</h2><p>Learn a little, practise a lot, and celebrate every win.</p></div>
+            <div class="heading-tools">
+              <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Find a topic..." aria-label="Find a topic"><kbd>/</kbd></label>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div class="filter-tabs" role="group" aria-label="Filter syllabus topics">
+              <button class="filter-tab active" data-filter="all">All topics <span id="all-count">0</span></button>
+              <button class="filter-tab" data-filter="not-started">Not started</button>
+              <button class="filter-tab" data-filter="in-progress">In progress</button>
+              <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+            <span class="term-note"><span>✳</span> A complete learning path for <b id="term-grade">JSS 1</b></span>
+          </div>
+          <div class="topic-grid" id="topic-grid"></div>
+          <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>No topics found</h3><p>Try a different search or filter.</p><button class="text-button" id="clear-search">Clear search</button></div>
+        </section>
+
+        <footer class="page-footer"><span>Made for curious minds <span class="heart">♥</span></span><span>Learn at your own pace · You’ve got this.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="lesson-modal" hidden>
+    <section class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close lesson">×</button>
+      <div class="lesson-topline"><span id="modal-subject">JSS 1 · NUMBER</span><span id="modal-topic-count">TOPIC 01</span></div>
+      <div class="lesson-scroll">
+        <div class="lesson-hero">
+          <div><span class="lesson-tag" id="modal-tag">NUMBER</span><h2 id="modal-title"></h2><p id="modal-intro"></p></div>
+          <span class="lesson-number" id="modal-number">01</span>
+        </div>
+        <div class="lesson-columns">
+          <div class="lesson-main">
+            <section class="lesson-block"><div class="block-title"><span class="block-icon">✳</span><div><span class="section-kicker">THE BIG IDEA</span><h3>Let’s understand it</h3></div></div><p id="modal-explanation"></p></section>
+            <section class="lesson-block example-block"><div class="block-title"><span class="block-icon">✎</span><div><span class="section-kicker">WORKED EXAMPLE</span><h3>See it in action</h3></div></div><div class="example-content" id="modal-example"></div></section>
+            <section class="lesson-block practice-block"><div class="block-title"><span class="block-icon">✦</span><div><span class="section-kicker">YOUR TURN</span><h3>Practice makes progress</h3></div></div><p class="practice-hint">Choose an answer, then check how you did. You can try again anytime.</p><div id="question-list"></div></section>
+          </div>
+          <aside class="lesson-aside">
+            <div class="key-points"><span class="section-kicker">REMEMBER THIS</span><h3>Your quick notes</h3><ul id="modal-points"></ul></div>
+            <div class="lesson-progress-card"><span class="progress-star">✳</span><span class="section-kicker">KEEP GOING</span><h3 id="lesson-progress-title">A little practice goes a long way.</h3><div class="mini-progress"><span id="lesson-progress-bar"></span></div><p id="lesson-progress-copy">Answer the questions to mark this topic complete.</p></div>
+          </aside>
+        </div>
+      </div>
+      <div class="modal-footer"><span id="question-tally">0 questions answered</span><button class="button button-dark" id="finish-topic">Mark topic complete <span>✓</span></button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
